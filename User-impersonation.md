@@ -7,6 +7,8 @@ As of Redmine 2.2.0 you can impersonate user setting user login (eg. jsmith).
 
 **Example:**
 
+Before version `4.6.5`
+
 ```
 var host = "<host>";
 var apiKey = "<api-key>";
@@ -14,4 +16,10 @@ var login = "<user-login-to-impersonate>";
 
 RedmineManager manager = new RedmineManager (host, apiKey);
 manager.ImpersonateUser = login;
+```
+
+After  version `4.6.5`
+
+```
+
 ```
