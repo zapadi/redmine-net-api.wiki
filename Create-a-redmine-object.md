@@ -4,6 +4,8 @@ When trying to create an object with invalid or missing attribute parameters, yo
 
 **Sync Example (issue):**
 
+Before version `4.6.5`
+
 ```
 using System;
 using System.Collections.Specialized;
@@ -38,7 +40,18 @@ namespace RedmineTest
 }
 ```
 
+After version `4.6.5`
+
+```
+...
+Issue savedIssue = manager.Create(issue, RequestOptions requestOptions = null);
+...
+
+```
+
 **Async Example (issue):**
+
+Before version `4.6.5`
 
 ```
 using System;
@@ -80,4 +93,14 @@ namespace RedmineTest
        }
     }
 }
+```
+
+After version `4.6.5`
+
+```
+...
+Issue savedIssue = manager.CreateAsync(issue, RequestOptions requestOptions = null);
+
+...
+
 ```
