@@ -1,32 +1,53 @@
-redmine-net-api is a library for communicating with a Redmine project management application.
+# Redmine.Net.Api Wiki  
 
-* Uses [Redmine's REST API.](http://www.redmine.org/projects/redmine/wiki/Rest_api/)
-* Supports both `XML` and **`JSON`(requires `.NET Framework 3.5` or higher)** formats.
-* Supports GZipped responses from servers.
-* This API provides access and basic CRUD operations (create, read, update, delete) for the resources described below:
+Welcome to the **Redmine.Net.Api** Wiki – your go-to guide for integrating .NET applications with the powerful Redmine REST API. 
 
-|Resource  | Read   | Create   | Update   | Delete  |
-|:---------|:------:|:--------:|:--------:|:-------:|
- Attachments|v|O|-|-
- Custom Fields|O|-|-|-
- Enumerations  |O|-|-|-
- Files |O|O|-|-
- Groups|O|O|O|O
- Issues  |O|O|O|O
- Issue Categories|O|O|O|O
- Issue Relations|O|O|O|O
- Issue Statuses|O|-|-|-
- News|O|-|-|-
- Projects|O|O|O|O
- Project Memberships|O|O|O|O
- Queries  |O|-|-|-
- Roles |O|-|-|-
- Time Entries |O|O|O|O
- Trackers |O|-|-|-
- Users |O|O|O|O
- Versions |O|O|O|O
- Wiki Pages |O|O|O|O
+Whether you're a developer looking to streamline project management or contribute to the library, you'll find (almost) everything you need right here.  
 
-**How to use redmine-net-api**
 
-Get NuGet package and see wiki for examples on how to use the available functionalities.
+
+## 🌟 Key Features  
+
+- **Seamless API Integration:** Effortlessly interact with Redmine's REST API.  
+- **Comprehensive Resource Support:** Manage core entities like `Projects`, `Issues`, `Users` and `Time Entries`, alongside features such as `Custom Fields`, `Wiki Pages` and `Versions`.  
+- **Multi-Format Support:** Handles both `JSON` and `XML`.  
+- **Performance-Optimized:** `GZip` compression support ensures efficient data transfers.  
+
+---
+
+## 🚀 Quick Start  
+
+### Installation 
+Add the library to your project using:  
+```.NET CLI
+dotnet add package redmine-api --version 4.6.9
+```
+
+```NuGet Package Manager
+Install-Package redmine-api -Version 4.6.9
+```
+```PackageReference
+<PackageReference Include="redmine-api" Version="4.6.9" />
+```
+
+### Minimal Setup Example
+```
+using Redmine.Net.Api;
+using Redmine.Net.Api.Types;
+
+// Initialize the Redmine manager
+var rm = new RedmineManager(new RedmineManagerOptionsBuilder()
+    .WithHost("https://your-redmine-url")
+    .WithApiKeyAuthentication("your-api-key"));
+
+// Fetch a project
+var project = rm.Get<Project>("project-identifier", null);
+
+// Create an issue
+var issue = new Issue
+{
+    Subject = "Bug Report",
+    Project = IdentifiableName.Create<IdentifiableName>(project.Id);
+};
+manager.Create(issue);
+```
