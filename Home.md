@@ -20,14 +20,14 @@ Whether you're a developer looking to streamline project management or contribut
 ### Installation 
 Add the library to your project using:  
 ```.NET CLI
-dotnet add package redmine-api --version 4.6.9
+dotnet add package redmine-api --version 4.7.0
 ```
 
 ```NuGet Package Manager
-Install-Package redmine-api -Version 4.6.9
+Install-Package redmine-api -Version 4.7.0
 ```
 ```PackageReference
-<PackageReference Include="redmine-api" Version="4.6.9" />
+<PackageReference Include="redmine-api" Version="4.7.0" />
 ```
 
 ### Minimal Setup Example
